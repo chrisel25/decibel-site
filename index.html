@@ -86,6 +86,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      text-decoration: none;
     }
 
     .brand img {
@@ -251,8 +252,10 @@
     /* spinning vinyl */
     .vinyl-wrap {
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
+      gap: 16px;
       position: relative;
     }
 
@@ -280,10 +283,23 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      transition: transform .2s ease, box-shadow .2s ease;
     }
 
-    .hero:hover .vinyl {
+    .vinyl:hover {
+      box-shadow: 0 22px 44px rgba(230, 67, 45, .35);
+    }
+
+    .vinyl.is-paused {
       animation-play-state: paused;
+    }
+
+    .vinyl.is-playing {
+      animation: spin 4.5s linear infinite;
+      box-shadow: 0 18px 48px rgba(240, 121, 28, .48);
     }
 
     .vinyl .label {
@@ -310,6 +326,33 @@
       background: var(--pink);
       border-radius: 50%;
       margin-top: 4px;
+    }
+
+    .vinyl-status {
+      position: relative;
+      z-index: 1;
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      padding: 7px 14px;
+      border-radius: 100px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform .15s ease, background .2s ease;
+    }
+
+    .vinyl-status:hover {
+      transform: translate(-1px, -1px);
+      background: var(--cream);
+    }
+
+    .vinyl-status.is-playing {
+      background: var(--ink);
+      color: var(--cream);
     }
 
     @keyframes spin {
@@ -445,6 +488,115 @@
       background: var(--orange);
     }
 
+    .ns-cta:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    /* ---------------- WEEKLY AGENDA (COMPACT) ---------------- */
+    .agenda-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .agenda-head h2.section-title {
+      margin: 0;
+    }
+
+    .agenda-toggle {
+      font-family: 'DM Mono', monospace;
+      font-size: .74rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      padding: 9px 16px;
+      border-radius: 100px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform .15s ease, background .15s ease;
+    }
+
+    .agenda-toggle:hover {
+      transform: translate(-1px, -1px);
+      background: var(--cream);
+    }
+
+    .agenda-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .agenda-grid[hidden] {
+      display: none;
+    }
+
+    .agenda-card {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: 4px 4px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .agenda-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .agenda-day {
+      font-family: 'DM Mono', monospace;
+      font-size: .74rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: var(--cream);
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    .agenda-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--red-deep);
+    }
+
+    .agenda-card h3 {
+      font-family: 'Bagel Fat One', cursive;
+      font-weight: 400;
+      font-size: 1.25rem;
+      margin: 2px 0 0;
+      color: var(--ink);
+    }
+
+    .agenda-card .agenda-loc {
+      font-family: 'DM Mono', monospace;
+      font-size: .74rem;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .agenda-card p {
+      margin: 0;
+      font-size: .92rem;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
     /* ---------------- GENRES ---------------- */
     .genre-row {
       display: flex;
@@ -461,7 +613,9 @@
       border-radius: 100px;
       border: 2px solid var(--ink);
       background: var(--paper);
-      transition: background .2s ease, color .2s ease;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .2s ease, color .2s ease;
     }
 
     .genre-chip:nth-child(4n+1) {
@@ -477,6 +631,105 @@
     .genre-chip:nth-child(4n+3) {
       background: var(--cream);
       color: var(--ink);
+    }
+
+    .genre-chip:hover {
+      transform: translateY(-2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .genre-chip.is-active {
+      box-shadow: 4px 4px 0 var(--ink);
+      transform: translate(-1px, -2px);
+    }
+
+    .genre-panel {
+      margin-top: 20px;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 22px;
+      padding: 24px 26px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .genre-panel[hidden] {
+      display: none;
+    }
+
+    .genre-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .genre-panel-head h3 {
+      font-family: 'Bagel Fat One', cursive;
+      font-weight: 400;
+      font-size: 1.45rem;
+      margin: 0;
+      color: var(--red-deep);
+    }
+
+    .genre-panel-close {
+      background: transparent;
+      border: 2px solid var(--ink);
+      border-radius: 100px;
+      padding: 5px 12px;
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .genre-panel p {
+      margin: 0 0 12px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .genre-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .genre-pill {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      background: var(--cream);
+      border: 1.5px solid var(--ink);
+      border-radius: 100px;
+      padding: 5px 12px;
+    }
+
+    .genre-artists {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .genre-artists span.label {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-right: 4px;
+    }
+
+    .genre-artist-tag {
+      font-size: .82rem;
+      background: var(--pink);
+      border: 1.5px solid var(--ink);
+      border-radius: 100px;
+      padding: 4px 11px;
     }
 
     /* ---------------- JOIN / FOOTER ---------------- */
@@ -563,6 +816,591 @@
       text-transform: uppercase;
     }
 
+    /* ---------------- MODALS ---------------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(32, 26, 21, .58);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--paper);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 8px 8px 0 var(--ink);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h3 {
+      font-family: 'Bagel Fat One', cursive;
+      font-weight: 400;
+      font-size: 1.65rem;
+      margin: 4px 0 0;
+      color: var(--red-deep);
+    }
+
+    .modal-close {
+      background: var(--pink);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-family: 'DM Mono', monospace;
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: var(--cream);
+    }
+
+    .club-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-field label {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+    }
+
+    .form-field textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .form-hint {
+      font-size: .78rem;
+      color: var(--ink-soft);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .segmented button {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      font-family: 'DM Mono', monospace;
+      font-size: .76rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .segmented button.is-selected {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .form-status {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      font-size: .9rem;
+      line-height: 1.4;
+    }
+
+    .form-status[hidden] {
+      display: none;
+    }
+
+    .form-status.is-error {
+      background: #ffd6d0;
+      color: var(--red-deep);
+    }
+
+    .form-status.is-success {
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    .form-submit {
+      margin-top: 4px;
+      width: 100%;
+    }
+
+    /* ---------------- MORNING PRAYER HYMNS ---------------- */
+    .hymn-toolbar-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .hymn-add-btn {
+      padding: 9px 16px;
+      font-size: .74rem;
+    }
+
+    .today-hymn-card {
+      background: var(--cream);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 26px;
+      padding: 28px 30px;
+      box-shadow: 6px 6px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .today-hymn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .today-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .today-pill {
+      font-family: 'DM Mono', monospace;
+      font-size: .74rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: var(--red);
+      color: var(--paper);
+      border: 2px solid var(--ink);
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    .hymn-key-pill {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      padding: 4px 11px;
+      border-radius: 100px;
+    }
+
+    .today-hymn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .today-hymn-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 2px dashed rgba(32, 26, 21, .2);
+    }
+
+    .today-hymn-item:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .today-hymn-item h3 {
+      font-family: 'Bagel Fat One', cursive;
+      font-weight: 400;
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+
+    .today-hymn-note {
+      margin: 0;
+      font-size: .92rem;
+      color: var(--ink-soft);
+    }
+
+    .today-hymn-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .hymn-week-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .hymn-day-card {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: 4px 4px 0 var(--ink);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+
+    .hymn-day-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+      background: #fff;
+    }
+
+    .hymn-day-card.is-today {
+      background: var(--pink-deep);
+    }
+
+    .hymn-day-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hymn-day-code {
+      font-family: 'DM Mono', monospace;
+      font-size: .74rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: var(--cream);
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    .hymn-day-card.is-today .hymn-day-code {
+      background: var(--red);
+      color: var(--paper);
+    }
+
+    .hymn-day-today-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--red-deep);
+      font-weight: 500;
+    }
+
+    .hymn-day-title {
+      font-family: 'Bagel Fat One', cursive;
+      font-weight: 400;
+      font-size: 1.12rem;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .hymn-day-sub {
+      font-size: .82rem;
+      color: var(--ink-soft);
+    }
+
+    .hymn-library-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .hymn-search-input {
+      flex: 1 1 260px;
+      padding: 12px 16px;
+      border-radius: 100px;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .hymn-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hymn-filter-pill {
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border-radius: 100px;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .hymn-filter-pill.is-active {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .hymn-library-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .hymn-card {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: 4px 4px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hymn-card h3 {
+      font-family: 'Bagel Fat One', cursive;
+      font-weight: 400;
+      font-size: 1.25rem;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .hymn-card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .hymn-day-mini {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      text-transform: uppercase;
+      background: var(--orange);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      padding: 3px 9px;
+      border-radius: 100px;
+    }
+
+    .hymn-preview {
+      margin: 0;
+      font-size: .9rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .hymn-card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .hymn-btn-sm {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 100px;
+      border: 2px solid var(--ink);
+      background: var(--cream);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .hymn-btn-sm:hover {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .hymn-btn-sm.is-edit {
+      background: #fff;
+    }
+
+    .hymn-empty {
+      grid-column: 1 / -1;
+      background: var(--paper);
+      border: 2px dashed var(--ink);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      color: var(--ink-soft);
+    }
+
+    /* ---------------- HYMN READER & EDITOR MODALS ---------------- */
+    .modal-card.is-wide {
+      max-width: 640px;
+    }
+
+    .hymn-reader-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(32, 26, 21, .14);
+    }
+
+    .hymn-font-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hymn-font-controls span {
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-right: 4px;
+    }
+
+    .hymn-choir-note-box {
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: .9rem;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .hymn-lyrics-body {
+      white-space: pre-line;
+      font-size: var(--hymn-font-size, 1.08rem);
+      line-height: 1.75;
+      color: var(--ink);
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      padding: 20px 22px;
+    }
+
+    .day-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .day-picker-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: .74rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      padding: 7px 13px;
+      border-radius: 100px;
+      border: 2px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .day-picker-btn.is-selected {
+      background: var(--red);
+      color: var(--paper);
+    }
+
+    .hymn-editor-footer {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .hymn-editor-footer .form-submit {
+      flex: 1 1 200px;
+      margin-top: 0;
+    }
+
+    .btn-danger-outline {
+      background: #ffd6d0;
+      color: var(--red-deep);
+      border: 2px solid var(--ink);
+      padding: 13px 18px;
+      border-radius: 100px;
+      font-family: 'DM Mono', monospace;
+      font-size: .78rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
     @media (max-width:860px) {
       .hero {
         grid-template-columns: 1fr;
@@ -589,6 +1427,16 @@
         justify-items: center;
       }
 
+      .agenda-grid,
+      .hymn-week-grid,
+      .hymn-library-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+
       nav.links {
         display: none;
       }
@@ -613,14 +1461,17 @@
 <body>
 
   <header class="nav">
-    <div class="brand">
+    <a class="brand" href="#">
       <img src="decibel-logo.png" alt="decibel Music club logo">
       <span class="brand-name">decibel</span>
-    </div>
+    </a>
     <nav class="links">
       <a href="#now-spinning">Now Spinning</a>
+      <a href="#weekly-agenda">Agenda</a>
+      <a href="#morning-hymns">Morning Hymns</a>
+      <a href="#genres">Genres</a>
     </nav>
-    <button class="join-btn">Join the club</button>
+    <button class="join-btn" type="button" data-open-modal="join-modal">Join the club</button>
   </header>
 
   <section class="hero">
@@ -630,16 +1481,18 @@
       <p class="sub">Rehearsals, open mics, jam sessions and gig nights — decibel is where campus musicians (and
         music-lovers who just want to be in the room) find their next event.</p>
       <div class="hero-actions">
-        <button class="btn-primary">See this week's agenda</button>
-        <button class="btn-ghost">Join the club</button>
+        <button class="btn-primary" type="button" id="see-agenda-btn">See this week's agenda</button>
+        <button class="btn-ghost" type="button" data-open-modal="join-modal">Join the club</button>
       </div>
     </div>
     <div class="vinyl-wrap">
-      <div class="vinyl">
+      <button class="vinyl" type="button" id="vinyl-player-btn" aria-pressed="false"
+        aria-label="Play or pause decibel club groove">
         <div class="label"><span>decibel</span>
           <div class="hole"></div>
         </div>
-      </div>
+      </button>
+      <button class="vinyl-status" type="button" id="vinyl-status-btn">♪ Tap vinyl to play club groove</button>
     </div>
   </section>
 
@@ -651,25 +1504,92 @@
         <div></div>
       </div>
       <div>
-        <div class="meta"><span class="pulse-dot"></span>This Friday · 6:00 PM · Auditorium Foyer</div>
-        <h3>Open Mic Night — Vol. 1</h3>
-        <div class="meta">Sign-ups open · Solo & band slots · 5 min per act</div>
+        <div class="meta"><span class="pulse-dot"></span><span id="ns-when">This Friday · 6:00 PM · Auditorium Foyer</span></div>
+        <h3 id="ns-title">Open Mic Night — Vol. 1</h3>
+        <div class="meta" id="ns-subtitle">Sign-ups open · Solo &amp; band slots · 5 min per act</div>
       </div>
-      <button class="ns-cta">Reserve a slot</button>
+      <button class="ns-cta" type="button" id="reserve-slot-btn" data-open-modal="reserve-modal">Reserve a slot</button>
     </div>
   </section>
 
-  <section>
+  <section id="weekly-agenda">
+    <div class="agenda-head">
+      <div>
+        <p class="eyebrow">This Week</p>
+        <h2 class="section-title">Weekly Agenda</h2>
+      </div>
+      <button class="agenda-toggle" type="button" id="agenda-toggle-btn" aria-expanded="true"
+        aria-controls="agenda-grid">Hide schedule</button>
+    </div>
+    <div class="agenda-grid" id="agenda-grid"></div>
+  </section>
+
+  <section id="morning-hymns">
+    <div class="agenda-head">
+      <div>
+        <p class="eyebrow">Morning Prayer · Choir</p>
+        <h2 class="section-title">Morning Prayer Hymns</h2>
+      </div>
+      <div class="hymn-toolbar-actions">
+        <button class="agenda-toggle" type="button" id="choir-unlock-btn">Choir Lead Edit</button>
+        <button class="btn-primary hymn-add-btn" type="button" id="hymn-add-btn" hidden>+ Add Hymn</button>
+        <button class="agenda-toggle" type="button" id="choir-lock-btn" hidden>Lock Edit</button>
+      </div>
+    </div>
+
+    <div class="today-hymn-card" id="today-hymn-card">
+      <div class="today-hymn-top">
+        <div class="today-badge-group">
+          <span class="today-pill" id="today-day-pill">Today</span>
+          <span class="hymn-key-pill" id="today-hymn-count">Morning Prayer</span>
+        </div>
+      </div>
+      <div class="today-hymn-list" id="today-hymn-list"></div>
+    </div>
+
+    <div class="hymn-week-grid" id="hymn-week-grid"></div>
+
+    <div class="hymn-library-bar">
+      <input class="hymn-search-input" id="hymn-search-input" type="search"
+        placeholder="Search hymns by title, lyrics, or key...">
+      <div class="hymn-filter-pills" id="hymn-filter-pills">
+        <button class="hymn-filter-pill is-active" type="button" data-hymn-filter="ALL">All</button>
+        <button class="hymn-filter-pill" type="button" data-hymn-filter="TODAY">Today</button>
+        <button class="hymn-filter-pill" type="button" data-hymn-filter="MON">Mon</button>
+        <button class="hymn-filter-pill" type="button" data-hymn-filter="TUE">Tue</button>
+        <button class="hymn-filter-pill" type="button" data-hymn-filter="WED">Wed</button>
+        <button class="hymn-filter-pill" type="button" data-hymn-filter="THU">Thu</button>
+        <button class="hymn-filter-pill" type="button" data-hymn-filter="FRI">Fri</button>
+        <button class="hymn-filter-pill" type="button" data-hymn-filter="SAT">Sat</button>
+      </div>
+    </div>
+
+    <div class="hymn-library-grid" id="hymn-library-grid"></div>
+  </section>
+
+  <section id="genres">
     <p class="eyebrow">On Rotation</p>
     <h2 class="section-title">Genres We Play</h2>
-    <div class="genre-row">
-      <span class="genre-chip">Rock</span>
-      <span class="genre-chip">Indie</span>
-      <span class="genre-chip">Classical Fusion</span>
-      <span class="genre-chip">Hip-Hop</span>
-      <span class="genre-chip">Acoustic</span>
-      <span class="genre-chip">Electronic</span>
-      <span class="genre-chip">Bollywood</span>
+    <div class="genre-row" id="genre-row">
+      <button class="genre-chip" type="button" data-genre="Rock">Rock</button>
+      <button class="genre-chip" type="button" data-genre="Indie">Indie</button>
+      <button class="genre-chip" type="button" data-genre="Classical Fusion">Classical Fusion</button>
+      <button class="genre-chip" type="button" data-genre="Hip-Hop">Hip-Hop</button>
+      <button class="genre-chip" type="button" data-genre="Acoustic">Acoustic</button>
+      <button class="genre-chip" type="button" data-genre="Electronic">Electronic</button>
+      <button class="genre-chip" type="button" data-genre="Bollywood">Bollywood</button>
+    </div>
+    <div class="genre-panel" id="genre-panel" hidden>
+      <div class="genre-panel-head">
+        <h3 id="genre-panel-title">Rock</h3>
+        <button class="genre-panel-close" type="button" id="genre-panel-close">Close</button>
+      </div>
+      <p id="genre-panel-vibe"></p>
+      <div class="genre-meta-row">
+        <span class="genre-pill" id="genre-panel-jam"></span>
+        <span class="genre-pill" id="genre-panel-note"></span>
+      </div>
+      <div class="genre-artists" id="genre-panel-artists"></div>
     </div>
   </section>
 
@@ -677,13 +1597,225 @@
     <div class="join">
       <h2>Pull up a chair. Bring an instrument (or don't).</h2>
       <p>decibel is open to every student on campus — first jam session is free, no audition needed.</p>
-      <button class="join-btn2">Join decibel Music club</button>
+      <button class="join-btn2" type="button" data-open-modal="join-modal">Join decibel Music club</button>
       <div class="students-only">Open exclusively to currently enrolled students</div>
     </div>
   </section>
 
   <footer>decibel Music club · Est. 2026 · Made by the club, for the club</footer>
 
+  <!-- JOIN MODAL -->
+  <div class="modal-backdrop" id="join-modal" hidden role="dialog" aria-modal="true" aria-labelledby="join-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Students Only</p>
+          <h3 id="join-modal-title">Join decibel Music club</h3>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+      <form class="club-form" id="join-form" novalidate>
+        <div class="form-field">
+          <label for="join-name">Full Name</label>
+          <input id="join-name" name="fullName" type="text" placeholder="e.g. Aarav Nair" required>
+        </div>
+        <div class="form-field">
+          <label for="join-email">Student Email</label>
+          <input id="join-email" name="studentEmail" type="email" placeholder="you@college.edu" required>
+          <span class="form-hint" id="join-email-hint">Use your campus/student email (e.g. name@college.edu)</span>
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="join-year">Year / Program</label>
+            <select id="join-year" name="studentYear" required>
+              <option value="">Select year</option>
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year">2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="4th Year">4th Year</option>
+              <option value="Grad / Postgrad">Grad / Postgrad</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="join-role">Instrument / Role</label>
+            <select id="join-role" name="instrumentRole" required>
+              <option value="">Select role</option>
+              <option value="Vocalist">Vocalist</option>
+              <option value="Guitar">Guitar</option>
+              <option value="Keys">Keys</option>
+              <option value="Drums">Drums</option>
+              <option value="Bass">Bass</option>
+              <option value="Producer">Producer</option>
+              <option value="Other Instrument">Other Instrument</option>
+              <option value="Listener / Vibe">Listener / Vibe</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="join-genre">Favorite Genre (Optional)</label>
+          <input id="join-genre" name="favoriteGenre" type="text" placeholder="Indie, Classical Fusion, Hip-Hop...">
+        </div>
+        <div class="form-field">
+          <label for="join-note">What do you want to jam on? (Optional)</label>
+          <textarea id="join-note" name="note" placeholder="Looking for a drummer, want to try open mic, or just here to listen..."></textarea>
+        </div>
+        <div class="form-status" id="join-status" hidden></div>
+        <button class="btn-primary form-submit" type="submit" id="join-submit-btn">Count me in</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- OPEN MIC RESERVE MODAL -->
+  <div class="modal-backdrop" id="reserve-modal" hidden role="dialog" aria-modal="true"
+    aria-labelledby="reserve-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow" id="reserve-slots-eyebrow">Open Mic Night — Vol. 1</p>
+          <h3 id="reserve-modal-title">Reserve a Performer Slot</h3>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+      <form class="club-form" id="reserve-form" novalidate>
+        <div class="form-field">
+          <label>Act Type</label>
+          <div class="segmented" role="group" aria-label="Solo or Band">
+            <button type="button" class="is-selected" data-act-type="solo">Solo Act</button>
+            <button type="button" data-act-type="band">Band / Duo</button>
+          </div>
+          <input type="hidden" id="reserve-act-type" name="actType" value="solo">
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="reserve-performer">Your Name</label>
+            <input id="reserve-performer" name="performerName" type="text" placeholder="Main contact" required>
+          </div>
+          <div class="form-field">
+            <label for="reserve-act-name">Stage / Band Name</label>
+            <input id="reserve-act-name" name="actName" type="text" placeholder="e.g. The Foyer Four" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="reserve-email">Student Email</label>
+          <input id="reserve-email" name="studentEmail" type="email" placeholder="you@college.edu" required>
+        </div>
+        <div class="form-field">
+          <label for="reserve-song">Song &amp; Genre (5 min max)</label>
+          <input id="reserve-song" name="songOrGenre" type="text" placeholder="e.g. Original acoustic track / Indie" required>
+        </div>
+        <div class="form-field">
+          <label for="reserve-equip">Equipment Needed (Optional)</label>
+          <input id="reserve-equip" name="equipmentNeeded" type="text"
+            placeholder="e.g. 2 mics, acoustic DI, aux cable for backing track">
+        </div>
+        <div class="form-status" id="reserve-status" hidden></div>
+        <button class="btn-primary form-submit" type="submit" id="reserve-submit-btn">Lock in my slot</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- HYMN READER MODAL -->
+  <div class="modal-backdrop" id="hymn-reader-modal" hidden role="dialog" aria-modal="true"
+    aria-labelledby="hymn-reader-title">
+    <div class="modal-card is-wide">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow" id="hymn-reader-meta">Morning Prayer Hymn</p>
+          <h3 id="hymn-reader-title">Hymn Title</h3>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="hymn-reader-controls">
+        <div class="hymn-font-controls">
+          <span>Lyrics Size</span>
+          <button class="hymn-btn-sm" type="button" id="hymn-font-down" aria-label="Decrease lyrics size">A-</button>
+          <button class="hymn-btn-sm" type="button" id="hymn-font-up" aria-label="Increase lyrics size">A+</button>
+        </div>
+        <button class="hymn-btn-sm is-edit" type="button" id="hymn-reader-edit-btn">Edit Lyrics / Days</button>
+      </div>
+      <div class="hymn-choir-note-box" id="hymn-reader-notes" hidden></div>
+      <div class="hymn-lyrics-body" id="hymn-reader-lyrics"></div>
+    </div>
+  </div>
+
+  <!-- CHOIR LEAD PIN MODAL -->
+  <div class="modal-backdrop" id="pin-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Choir Leads</p>
+          <h3 id="pin-modal-title">Unlock Hymn Editing</h3>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+      <form class="club-form" id="pin-form" novalidate>
+        <div class="form-field">
+          <label for="choir-pin-input">Choir Lead PIN</label>
+          <input id="choir-pin-input" name="pin" type="password" inputmode="numeric" autocomplete="off"
+            placeholder="Enter club lead PIN" required>
+          <span class="form-hint">Anyone can read &amp; search hymns. Enter the choir PIN to add, edit lyrics, or assign days.</span>
+        </div>
+        <div class="form-status" id="pin-status" hidden></div>
+        <button class="btn-primary form-submit" type="submit" id="pin-submit-btn">Unlock Choir Mode</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT HYMN MODAL -->
+  <div class="modal-backdrop" id="hymn-editor-modal" hidden role="dialog" aria-modal="true"
+    aria-labelledby="hymn-editor-title">
+    <div class="modal-card is-wide">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Choir Library</p>
+          <h3 id="hymn-editor-title">Add Hymn</h3>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+      <form class="club-form" id="hymn-editor-form" novalidate>
+        <input type="hidden" id="hymn-edit-id" name="id" value="">
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="hymn-edit-title">Hymn Title</label>
+            <input id="hymn-edit-title" name="title" type="text" placeholder="e.g. Amazing Grace" required>
+          </div>
+          <div class="form-field">
+            <label for="hymn-edit-key">Musical Key / Tempo (Optional)</label>
+            <input id="hymn-edit-key" name="musicalKey" type="text" placeholder="e.g. Key of G · Slow 3/4">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="hymn-edit-notes">Choir Notes (Optional)</label>
+          <input id="hymn-edit-notes" name="choirNotes" type="text"
+            placeholder="e.g. Verse 1 acapella, guitars enter Verse 2">
+        </div>
+        <div class="form-field">
+          <label>Assign to Morning Prayer Day(s)</label>
+          <div class="day-picker" id="hymn-day-picker" role="group" aria-label="Assign days of the week">
+            <button type="button" class="day-picker-btn" data-day="MON">MON</button>
+            <button type="button" class="day-picker-btn" data-day="TUE">TUE</button>
+            <button type="button" class="day-picker-btn" data-day="WED">WED</button>
+            <button type="button" class="day-picker-btn" data-day="THU">THU</button>
+            <button type="button" class="day-picker-btn" data-day="FRI">FRI</button>
+            <button type="button" class="day-picker-btn" data-day="SAT">SAT</button>
+            <button type="button" class="day-picker-btn" data-day="SUN">SUN</button>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="hymn-edit-lyrics">Full Lyrics</label>
+          <textarea id="hymn-edit-lyrics" name="lyrics" rows="9"
+            placeholder="Paste stanzas here (leave a blank line between verses)..." required></textarea>
+        </div>
+        <div class="form-status" id="hymn-editor-status" hidden></div>
+        <div class="hymn-editor-footer">
+          <button class="btn-danger-outline" type="button" id="hymn-delete-btn" hidden>Delete Hymn</button>
+          <button class="btn-primary form-submit" type="submit" id="hymn-save-btn">Save Hymn</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
 </body>
 
 </html>
